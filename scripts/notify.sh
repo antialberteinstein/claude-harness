@@ -28,6 +28,8 @@ title="Claude Code${proj:+ · $proj}"
 
 # ─── Chọn cách báo ───────────────────────────────────────────────────
 via=os
+# Trong terminal của Neovim ($NVIM, vd. toggleterm) vẫn gửi OSC: autocmd TermRequest trong
+# ~/.config/nvim/lua/plugins/terminal.lua chuyển tiếp nó ra terminal ngoài.
 if [[ "${CLAUDE_NOTIFY_OS:-0}" != 1 && $has_jq == 1 && -z "${TMUX:-}" && "${TERM:-}" != screen* ]]; then
   if [[ -n "${KITTY_WINDOW_ID:-}" || "${TERM:-}" == xterm-kitty ]]; then via=kitty
   else

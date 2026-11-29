@@ -10,8 +10,16 @@
     "sessionUrl": false
   },
   "permissions": {
-    "defaultMode": "auto",
     "allow": [],
+    "deny": [
+      "Read(./.env)",
+      "Read(./.env.*)",
+      "Read(~/.ssh/**)",
+      "Read(~/.claude.json)",
+      "Bash(git push --force:*)",
+      "Bash(git push -f:*)",
+      "Bash(rm -rf:*)"
+    ],
     "ask": [
       "Bash(git push:*)",
       "Bash(gh pr create:*)",
@@ -23,53 +31,9 @@
       "Bash(kaggle datasets create:*)",
       "Bash(kaggle datasets version:*)"
     ],
-    "deny": [
-      "Read(./.env)",
-      "Read(./.env.*)",
-      "Read(~/.ssh/**)",
-      "Read(~/.claude.json)",
-      "Bash(git push --force:*)",
-      "Bash(git push -f:*)",
-      "Bash(rm -rf:*)"
-    ]
+    "defaultMode": "auto"
   },
   "model": "opus",
-  "theme": "custom:catppuccin-mocha",
-  "editorMode": "normal",
-  "vimInsertModeRemaps": {
-    "jj": "<Esc>"
-  },
-  "statusLine": {
-    "type": "command",
-    "command": "bash ~/.claude/statusline.sh",
-    "hideVimModeIndicator": true
-  },
-  "enabledPlugins": {
-    "superpowers@claude-plugins-official": true,
-    "kessie-skills@kessie": true,
-    "andrej-karpathy-skills@karpathy-skills": true,
-    "ecc-hooks@kessie-local": true
-  },
-  "extraKnownMarketplaces": {
-    "kessie": {
-      "source": {
-        "source": "github",
-        "repo": "antialberteinstein/kessie-skills"
-      }
-    },
-    "karpathy-skills": {
-      "source": {
-        "source": "github",
-        "repo": "multica-ai/andrej-karpathy-skills"
-      }
-    },
-    "kessie-local": {
-      "source": {
-        "source": "directory",
-        "path": "@HOME@/.claude/local-plugins"
-      }
-    }
-  },
   "hooks": {
     "Notification": [
       {
@@ -93,7 +57,51 @@
       }
     ]
   },
+  "statusLine": {
+    "type": "command",
+    "command": "bash ~/.claude/statusline.sh",
+    "hideVimModeIndicator": true
+  },
+  "enabledPlugins": {
+    "superpowers@claude-plugins-official": true,
+    "kessie-skills@kessie": true,
+    "andrej-karpathy-skills@karpathy-skills": true,
+    "ecc-hooks@kessie-local": true,
+    "rust-analyzer-lsp@claude-plugins-official": true,
+    "pyright-lsp@claude-plugins-official": true
+  },
+  "extraKnownMarketplaces": {
+    "kessie": {
+      "source": {
+        "source": "github",
+        "repo": "antialberteinstein/kessie-skills"
+      }
+    },
+    "karpathy-skills": {
+      "source": {
+        "source": "github",
+        "repo": "multica-ai/andrej-karpathy-skills"
+      }
+    },
+    "kessie-local": {
+      "source": {
+        "source": "directory",
+        "path": "@HOME@/.claude/local-plugins"
+      }
+    }
+  },
+  "modelSettings": {
+    "claude-opus-5-5": {
+      "effortLevel": "high",
+      "autoCompactWindow": 400000
+    }
+  },
+  "autoMemoryEnabled": true,
+  "theme": "custom:catppuccin-mocha",
+  "editorMode": "normal",
+  "vimInsertModeRemaps": {
+    "jj": "<Esc>"
+  },
   "agentPushNotifEnabled": true,
-  "skipAutoPermissionPrompt": true,
-  "autoMemoryEnabled": true
+  "skipAutoPermissionPrompt": true
 }

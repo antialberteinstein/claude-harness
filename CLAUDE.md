@@ -12,6 +12,21 @@
 - When you create a chart, image or report that I should look at, run `show <file>` once. To check a chart yourself, read the image file with the Read tool.
 - Before adding or changing a CI workflow that runs end-to-end tests, stop and ask me first, even if I asked for it. Explain that e2e runs are heavy and can use up GitHub Actions minutes and add charges to my account, then wait for my yes.
 
+## Configuration
+
+- No default or mock values in code. Ever. Not even "safe" ones like port or log level.
+  Code only reads config; it never supplies values.
+- `config.json` (always present in the working tree) holds ALL non-sensitive config:
+  defaults and user-modified values. Environment variables override it when set.
+- `.env` holds ONLY sensitive data (secrets, API keys, credentials), kept to the
+  minimum. Never put non-sensitive config in `.env`. Never put secrets in `config.json`.
+- When adding a new config option, add it to `config.json` (or `.env.example` if
+  sensitive). Do not add a fallback in code.
+- If a required value is missing from both env and `config.json`/`.env`, stop at
+  startup and print a short, clear, colored error in the terminal, naming the missing
+  key and which file it belongs in. No stack trace for this case.
+- Do not swallow exceptions to return fake/placeholder data.
+
 ## Tools
 - Available and authenticated: `gh`, `hf`, `kaggle`, `uv`. Use these CLIs for GitHub, Hugging Face and Kaggle instead of guessing or asking me to do it.
 - If a CLI you need is missing, stop and tell me to run `~/.claude/scripts/setup.sh --install`. Do not install it yourself.
