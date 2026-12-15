@@ -21,10 +21,6 @@
       "Bash(rm -rf:*)"
     ],
     "ask": [
-      "Bash(git push:*)",
-      "Bash(gh pr create:*)",
-      "Bash(gh pr merge:*)",
-      "Bash(gh release create:*)",
       "Bash(hf upload:*)",
       "Bash(kaggle competitions submit:*)",
       "Bash(kaggle kernels push:*)",
@@ -93,7 +89,7 @@
   "modelSettings": {
     "claude-opus-5-5": {
       "effortLevel": "high",
-      "autoCompactWindow": 400000
+      "autoCompactWindow": "auto"
     }
   },
   "autoMemoryEnabled": true,
